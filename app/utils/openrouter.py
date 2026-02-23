@@ -21,7 +21,7 @@ def call_password_analysis(
     start_time = time.time()
 
     completion = client.chat.completions.parse(
-        model="google/gemini-2.0-flash-001",
+        model="google/gemini-3-flash-preview",
         messages=messages,
         response_format=response_format,
     )
