@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Analysis Result</h2>
+
+    <div class="card">
+
+        <div class="result-row">
+            <div class="label">Strength</div>
+            <div class="value badge">{{ result.strength_level.value }}</div>
+        </div>
+
+        <div class="result-row">
+            <div class="label">Entropy</div>
+            <div class="value">{{ result.entropy_score }}</div>
+        </div>
+
+        <div class="result-row">
+            <div class="label">Crack Time</div>
+            <div class="value">{{ result.estimated_crack_time }}</div>
+        </div>
+
+        <div class="result-row">
+            <div class="label">Attack Type</div>
+            <div class="value">{{ result.attack_type.value }}</div>
+        </div>
+
+        <div class="result-row">
+            <div class="label">Risk Level</div>
+            <div class="value badge">{{ result.risk_level.value }}</div>
+        </div>
+
+        <br>
+
+        <div class="label">Recommendations</div>
+        <ul>
+            {% for rec in result.recommendations %}
+                <li>{{ rec }}</li>
+            {% endfor %}
+        </ul>
+
+        <br>
+
+        <div class="label">Explanation</div>
+        <p>{{ result.explanation }}</p>
+
+        <br>
+        <a href="/password">← Back</a>
+    </div>
+</div>
+</body>
+</html>
